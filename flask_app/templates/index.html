@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Blister Inspection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <h1>Blister Inspection</h1>
+            <p>Local CNN inference using your MacBook camera</p>
+          </div>
+          <div class="runtime">Device: {{ device }}</div>
+        </header>
+
+        <div class="controls">
+          <label for="modelSelect">Model</label>
+          <select id="modelSelect">
+            {% for model in models %}
+              <option value="{{ model.key }}" {% if not model.available %}disabled{% endif %}>
+                {{ model.display_name }}{% if not model.available %} - checkpoint missing{% endif %}
+              </option>
+            {% endfor %}
+          </select>
+          <button id="startCamera" type="button">Start Camera</button>
+          <button id="captureFrame" type="button" disabled>Detect</button>
+          <input id="imageUpload" type="file" accept="image/*">
+        </div>
+
+        <div class="camera-grid">
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Camera</h2>
+              <span id="cameraStatus">Camera off</span>
+            </div>
+            <video id="video" autoplay playsinline muted></video>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Captured Frame</h2>
+              <span id="requestStatus">Ready</span>
+            </div>
+            <canvas id="canvas"></canvas>
+          </section>
+        </div>
+
+        <section class="result-panel" id="resultPanel">
+          <div class="prediction" id="predictionText">No prediction yet</div>
+          <div class="confidence-row">
+            <span>Defective probability</span>
+            <strong id="probabilityText">-</strong>
+          </div>
+          <div class="meter">
+            <div id="probabilityBar"></div>
+          </div>
+          <div class="details" id="detailsText">Open this page directly in Chrome or Safari. Select a model, start the camera, present a blister pack, then press Detect. You can also upload a test image.</div>
+        </section>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>

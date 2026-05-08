@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Keep final app-ready model artifacts, but skip duplicate training checkpoints.
+outputs/**/*_best.pt
+
+# Local runtime noise.
+flask_app/.flaskenv
+
+# Keep raw dataset local; notebooks point to the local dataset path.
+train/
+test/
+pharma pill blister inspection/
